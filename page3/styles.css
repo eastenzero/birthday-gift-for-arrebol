@@ -1,0 +1,118 @@
+/* 基础与安全区 */
+:root {
+  --bg-top: #0B1026;
+  --bg-bottom: #080B1A;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #dbe1ff;
+}
+
+/* PIXI Canvas 容器 */
+#app {
+  position: fixed;
+  inset: 0;
+}
+#app canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 2% 噪点覆盖层（在 JS 中创建为 #noiseLayer） */
+#noiseLayer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.02;
+}
+
+/* 底部提示（可选） */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 3;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: #e9f0ff;
+  opacity: 0.6;
+  text-shadow: 0 0 10px rgba(166, 200, 255, 0.35);
+  user-select: none;
+}
+
+/* 顶部控件（可选：静音/重播） */
+.controls {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+}
+.controls button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e9f0ff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+}
+.controls button:active {
+  transform: translateY(1px);
+}
+
+/* ---- Firework_Simulator 容器适配（保持全屏，隐藏UI） ---- */
+.container {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.stage-container {
+  overflow: hidden;
+  box-sizing: border-box;
+  border: none;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas-container {
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  background-image: none !important;
+}
+.canvas-container canvas {
+  position: absolute;
+  mix-blend-mode: lighten;
+  transform: translateZ(0);
+}
+/* 隐藏控制与菜单等选项面板 */
+.controls,
+.menu,
+.help-modal {
+  display: none !important;
+}
+/* Loading 居中，字体继承 */
+.loading-init {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}

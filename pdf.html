@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+<title>PDF 预览｜extra.pdf</title>
+<style>
+html,body{height:100%}
+html,body{margin:0;padding:0;background:#0b1026}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+#toolbar{height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;color:#e9f0ff;background:rgba(255,255,255,0.06);backdrop-filter:blur(10px)}
+#viewer{flex:1}
+#viewer iframe,#viewer object{width:100%;height:100%;border:0;display:block;background:#111}
+#dl{color:#dbe1ff;text-decoration:none;border:1px solid rgba(255,255,255,0.25);padding:6px 10px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="toolbar">
+    <a id="dl" href="extra.pdf" download>下载 PDF</a>
+    <a id="open" href="extra.pdf" target="_blank" rel="noopener noreferrer" style="color:#dbe1ff">新窗口打开</a>
+  </div>
+  <div id="viewer">
+    <object data="extra.pdf#page=1" type="application/pdf">
+      <iframe src="extra.pdf#page=1"></iframe>
+    </object>
+  </div>
+</div>
+</body>
+</html>
